@@ -12,7 +12,7 @@
     "test": "bun test",
     "test:e2e": "bun run e2e/firefox.ts",
     "lint:addon": "web-ext lint",
-    "package": "web-ext build",
+    "package": "bun run scripts/package-source.ts && web-ext build",
     "sign": "web-ext sign --channel=unlisted"
   },
   "dependencies": {

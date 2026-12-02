@@ -50,7 +50,7 @@ are removed when Firefox closes; to keep it installed, see [Publishing](#publish
 | `bun run typecheck` | TypeScript in every package.                                                                                                                                                                                        |
 | `bun run lint`      | oxlint. `bun run format` runs Prettier.                                                                                                                                                                             |
 | `bun run check`     | Everything CI runs: lint, format check, typecheck, tests, build, and Mozilla's `web-ext lint`.                                                                                                                      |
-| `bun run package`   | Zips `dist` into `apps/extension/artifacts/` for addons.mozilla.org.                                                                                                                                                |
+| `bun run package`   | Builds, then zips the add-on and its source code into `apps/extension/artifacts/` for addons.mozilla.org (see [Publishing](#publishing)).                                                                           |
 
 ## Repository layout
 
@@ -193,10 +193,17 @@ that site, just as the original tab did.
 
 ## Publishing
 
-1. Run `bun run package` and upload `apps/extension/artifacts/better-onetab-<version>.zip` to
-   [addons.mozilla.org](https://addons.mozilla.org/developers/).
-2. The code is bundled, so AMO will ask for the source: upload a zip of this repository without
-   `node_modules`, with the build steps `bun install --frozen-lockfile && bun run build`.
+1. For every upload after the first, raise `version` in `apps/extension/package.json` (AMO
+   never accepts the same version number twice). Commit everything.
+2. Run `bun run package`. It stops if anything is uncommitted, then writes two files to
+   `apps/extension/artifacts/`:
+   - `better-onetab-<version>.zip`: the add-on.
+   - `better-onetab-<version>-source.zip`: the source code of that commit. Only files git
+     tracks go in, so never `node_modules`, `dist` or `.env`.
+3. On [addons.mozilla.org](https://addons.mozilla.org/developers/), upload the add-on zip. The
+   code is bundled, so when asked whether you need to provide source code, choose **Yes** and
+   upload the source zip. Reviewers rebuild the add-on from it with the steps in
+   [Building from source](#building-from-source).
 
 The add-on ID is `better-onetab@mesilicon7.github.io` (`browser_specific_settings.gecko.id` in
 `apps/extension/src/manifest.ts`). Don't change it after the first upload: AMO and Firefox tie
@@ -208,6 +215,26 @@ To install it permanently for yourself without listing it publicly, add your AMO
 
 `web-ext lint` reports 0 errors and 2 warnings. Both are `innerHTML` assignments inside React
 DOM's own code, which reviewers see in every React add-on.
+
+## Building from source
+
+These steps rebuild the add-on exactly as uploaded to addons.mozilla.org, from the source zip or
+a clone of this repository. Tested on Linux.
+
+1. Install [Bun](https://bun.com) 1.4.5:
+
+   ```sh
+   curl -fsSL https://bun.com/install | bash -s "bun-v1.4.5"
+   ```
+
+2. In the source folder, run:
+
+   ```sh
+   bun install --frozen-lockfile
+   bun run build
+   ```
+
+3. The add-on is in `apps/extension/dist/`, with the same files as `better-onetab-<version>.zip`.
 
 ## Notes and limits
 

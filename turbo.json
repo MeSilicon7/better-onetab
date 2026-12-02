@@ -23,7 +23,7 @@
     },
     "package": {
       "dependsOn": ["build"],
-      "outputs": ["artifacts/**"]
+      "cache": false
     },
     "sign": {
       "dependsOn": ["build"],

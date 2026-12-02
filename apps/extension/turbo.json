@@ -5,9 +5,6 @@
     "build": {
       "outputs": ["dist/**"]
     },
-    "package": {
-      "outputs": ["artifacts/**"]
-    },
     "sign": {
       "env": ["WEB_EXT_API_KEY", "WEB_EXT_API_SECRET"]
     },
