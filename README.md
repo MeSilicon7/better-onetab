@@ -193,12 +193,15 @@ that site, just as the original tab did.
 
 ## Publishing
 
-1. Change `browser_specific_settings.gecko.id` in `apps/extension/src/manifest.ts` to an ID you
-   own (for example `better-onetab@your-domain.org`).
-2. Run `bun run package` and upload `apps/extension/artifacts/better-onetab-<version>.zip` to
+1. Run `bun run package` and upload `apps/extension/artifacts/better-onetab-<version>.zip` to
    [addons.mozilla.org](https://addons.mozilla.org/developers/).
-3. The code is bundled, so AMO will ask for the source: upload a zip of this repository without
+2. The code is bundled, so AMO will ask for the source: upload a zip of this repository without
    `node_modules`, with the build steps `bun install --frozen-lockfile && bun run build`.
+
+The add-on ID is `better-onetab@mesilicon7.github.io` (`browser_specific_settings.gecko.id` in
+`apps/extension/src/manifest.ts`). Don't change it after the first upload: AMO and Firefox tie
+the listing, updates and saved groups to it. A fork published separately needs its own ID, set
+there and in `apps/extension/e2e/firefox.ts`.
 
 To install it permanently for yourself without listing it publicly, add your AMO API keys to
 `apps/extension/.env` (see `.env.example`) and run `bun run sign` (unlisted channel).

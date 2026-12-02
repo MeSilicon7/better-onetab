@@ -13,8 +13,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { connectMarionette, elementId } from "./marionette";
 
-const ADDON_ID = "better-onetab@example.com";
-const UUID = "c0ffee00-0000-4000-8000-000000000001";
+const ADDON_ID = "better-onetab@mesilicon7.github.io";
+const UUID = "6fc64915-2fb0-4dab-bb84-cea78291b16e";
 const EXT = `moz-extension://${UUID}`;
 const DIST = resolve(import.meta.dir, "../dist");
 const PORT = 2828;

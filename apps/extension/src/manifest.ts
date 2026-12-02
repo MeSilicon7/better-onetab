@@ -35,8 +35,9 @@ export function createManifest(version: string): browser._manifest.WebExtensionM
     },
     browser_specific_settings: {
       gecko: {
-        // Change this to an ID you own before publishing on addons.mozilla.org.
-        id: "better-onetab@example.com",
+        // Never change this after the first AMO upload: the listing, updates and
+        // users' saved groups are tied to it. e2e/firefox.ts repeats it.
+        id: "better-onetab@mesilicon7.github.io",
         // tabGroups needs 139+; data_collection_permissions needs 140+ on desktop
         // and 142+ on Android, so 142 keeps web-ext lint clean for both.
         strict_min_version: "142.0",
