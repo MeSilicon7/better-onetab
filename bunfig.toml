@@ -1,0 +1,13 @@
+# Bun settings for the whole monorepo.
+# Formatting lives in .prettierrc.json and linting in .oxlintrc.json.
+
+[install]
+# `bun add <pkg>` writes an exact version ("19.3.1", not "^19.3.1").
+# Shared versions are pinned once in the root package.json "catalog".
+exact = true
+# Strict, pnpm-style node_modules: a package can only import what it declares.
+linker = "isolated"
+
+[test]
+# Test files live next to each package in test/ and use bun:test.
+coverageSkipTestFiles = true

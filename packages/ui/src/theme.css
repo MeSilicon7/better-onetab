@@ -1,0 +1,274 @@
+/*
+ * Better OneTab theme for Tailwind CSS v4.
+ *
+ *   @import "tailwindcss";
+ *   @import "@better-onetab/ui/theme.css";
+ *
+ * Colours are semantic tokens (canvas, surface, ink, accent…), never raw palette
+ * names, so every component works in every theme without `dark:` variants.
+ *
+ *   <html data-theme="light|dark">          light is the default
+ *   <html data-accent="blue|green|violet|amber">   blue is the default
+ *   <element data-group-color="blue">       sets --group / --group-soft for a tab group
+ *
+ * `applyTheme()` in ./theme.ts sets these attributes (and resolves "system").
+ */
+
+/* Scan this package's components for class names. */
+@source "./";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans:
+    "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+
+  /* Type scale (rem at 16px): 12 · 13 · 15 · 17 · 22 */
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1rem;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.375rem;
+  --text-title: 1.0625rem;
+  --text-title--line-height: 1.5rem;
+  --text-display: 1.375rem;
+  --text-display--line-height: 1.75rem;
+
+  /* Only semantic colours: the default Tailwind palette is switched off. */
+  --color-*: initial;
+
+  /* Light (default). Steel-cabinet canvas, white paper, blue-black ink. */
+  --color-canvas: #eceff3;
+  --color-surface: #ffffff;
+  --color-sunken: #f4f6f9;
+  --color-line: #d5dae2;
+  --color-line-strong: #b8c0cc;
+  --color-ink: #1a2233;
+  --color-ink-muted: #4f5a6e;
+  --color-ink-subtle: #626b7e;
+  --color-scrim: rgb(26 34 51 / 0.38);
+
+  /* Accent: Facebook blue (#0866ff with its tint and link blue). */
+  --color-accent: #0866ff;
+  --color-accent-fg: #ffffff;
+  --color-accent-soft: #ebf5ff;
+  --color-accent-ink: #0064d1;
+
+  --color-danger: #b42318;
+  --color-danger-fg: #ffffff;
+  --color-danger-soft: #fdecea;
+  --color-danger-ink: #a61f15;
+
+  --shadow-pop: 0 1px 2px rgb(16 24 40 / 0.06), 0 12px 32px -8px rgb(16 24 40 / 0.22);
+  --shadow-paper: 0 1px 0 rgb(16 24 40 / 0.06);
+
+  --animate-pop-in: pop-in 140ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --animate-fade-in: fade-in 120ms ease-out;
+  --animate-toast-in: toast-in 180ms cubic-bezier(0.2, 0.9, 0.3, 1);
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+@layer theme {
+  :root {
+    color-scheme: light;
+  }
+
+  /* Dark: same roles, lit for a dim room. */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-canvas: #161a21;
+    --color-surface: #1f242d;
+    --color-sunken: #262c37;
+    --color-line: #333a47;
+    --color-line-strong: #475063;
+    --color-ink: #e7eaf0;
+    --color-ink-muted: #aeb5c3;
+    --color-ink-subtle: #8d95a6;
+    --color-scrim: rgb(5 7 10 / 0.6);
+
+    /* Facebook keeps its blue buttons in dark mode; only the text blue lightens. */
+    --color-accent: #0866ff;
+    --color-accent-fg: #ffffff;
+    --color-accent-soft: #1a2c47;
+    --color-accent-ink: #6aafff;
+
+    --color-danger: #f97066;
+    --color-danger-fg: #2b0b09;
+    --color-danger-soft: #3d1f1e;
+    --color-danger-ink: #fda29b;
+
+    --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -8px rgb(0 0 0 / 0.55);
+    --shadow-paper: 0 1px 0 rgb(0 0 0 / 0.25);
+  }
+
+  /* Alternative accents (all pairs checked for WCAG AA contrast). */
+  :root[data-accent="green"] {
+    --color-accent: #1d6a4e;
+    --color-accent-fg: #ffffff;
+    --color-accent-soft: #e1f0e8;
+    --color-accent-ink: #1a5f46;
+  }
+  :root[data-theme="dark"][data-accent="green"] {
+    --color-accent: #5fc79d;
+    --color-accent-fg: #0b2219;
+    --color-accent-soft: #1c3a2f;
+    --color-accent-ink: #7fd5b1;
+  }
+  :root[data-accent="violet"] {
+    --color-accent: #6b42c9;
+    --color-accent-fg: #ffffff;
+    --color-accent-soft: #eee8fb;
+    --color-accent-ink: #5e38b6;
+  }
+  :root[data-theme="dark"][data-accent="violet"] {
+    --color-accent: #b7a0f6;
+    --color-accent-fg: #21104a;
+    --color-accent-soft: #2d2550;
+    --color-accent-ink: #c8b7f9;
+  }
+  :root[data-accent="amber"] {
+    --color-accent: #9a5a0b;
+    --color-accent-fg: #ffffff;
+    --color-accent-soft: #faeedc;
+    --color-accent-ink: #8a4f07;
+  }
+  :root[data-theme="dark"][data-accent="amber"] {
+    --color-accent: #f1b44f;
+    --color-accent-fg: #2e1c00;
+    --color-accent-soft: #3a2d16;
+    --color-accent-ink: #f5c774;
+  }
+
+  /* Firefox tab group colours: a mark (--group) and a tint (--group-soft). */
+  :root {
+    --group-none: var(--color-line-strong);
+    --group-none-soft: var(--color-sunken);
+    --group-grey: #737b8a;
+    --group-grey-soft: #eef0f3;
+    --group-blue: #2f6fde;
+    --group-blue-soft: #e5eefc;
+    --group-purple: #8250df;
+    --group-purple-soft: #f0e9fc;
+    --group-cyan: #0b829a;
+    --group-cyan-soft: #e1f4f8;
+    --group-green: #2c8a4b;
+    --group-green-soft: #e3f3e8;
+    --group-yellow: #a68300;
+    --group-yellow-soft: #fbf4d6;
+    --group-orange: #c75f0a;
+    --group-orange-soft: #fdebdc;
+    --group-red: #d23f31;
+    --group-red-soft: #fce6e4;
+    --group-pink: #c93d86;
+    --group-pink-soft: #fce6f1;
+  }
+  :root[data-theme="dark"] {
+    --group-grey: #9ba3b1;
+    --group-grey-soft: #2a2f38;
+    --group-blue: #6ea0ff;
+    --group-blue-soft: #1e2c47;
+    --group-purple: #b392f0;
+    --group-purple-soft: #2c2546;
+    --group-cyan: #4cc6dc;
+    --group-cyan-soft: #173a42;
+    --group-green: #5cc27a;
+    --group-green-soft: #1b3626;
+    --group-yellow: #e8c547;
+    --group-yellow-soft: #3a3418;
+    --group-orange: #f59a4a;
+    --group-orange-soft: #3d2a18;
+    --group-red: #f47167;
+    --group-red-soft: #3f201e;
+    --group-pink: #f07bb5;
+    --group-pink-soft: #3e2032;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  [data-group-color] {
+    --group: var(--group-none);
+    --group-soft: var(--group-none-soft);
+  }
+  [data-group-color="grey"] {
+    --group: var(--group-grey);
+    --group-soft: var(--group-grey-soft);
+  }
+  [data-group-color="blue"] {
+    --group: var(--group-blue);
+    --group-soft: var(--group-blue-soft);
+  }
+  [data-group-color="purple"] {
+    --group: var(--group-purple);
+    --group-soft: var(--group-purple-soft);
+  }
+  [data-group-color="cyan"] {
+    --group: var(--group-cyan);
+    --group-soft: var(--group-cyan-soft);
+  }
+  [data-group-color="green"] {
+    --group: var(--group-green);
+    --group-soft: var(--group-green-soft);
+  }
+  [data-group-color="yellow"] {
+    --group: var(--group-yellow);
+    --group-soft: var(--group-yellow-soft);
+  }
+  [data-group-color="orange"] {
+    --group: var(--group-orange);
+    --group-soft: var(--group-orange-soft);
+  }
+  [data-group-color="red"] {
+    --group: var(--group-red);
+    --group-soft: var(--group-red-soft);
+  }
+  [data-group-color="pink"] {
+    --group: var(--group-pink);
+    --group-soft: var(--group-pink-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

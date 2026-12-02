@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["firefox-webext-browser", "vite/client", "bun"],
+    // vite.config.ts imports src/manifest.ts with its extension (Vite's native config loader needs it).
+    "allowImportingTsExtensions": true
+  },
+  "include": ["src", "test", "e2e", "scripts", "vite.config.ts"]
+}

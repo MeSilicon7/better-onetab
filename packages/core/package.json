@@ -1,0 +1,19 @@
+{
+  "name": "@better-onetab/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Framework-free domain logic: saved groups, search, and import/export codecs.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "typescript": "catalog:"
+  }
+}

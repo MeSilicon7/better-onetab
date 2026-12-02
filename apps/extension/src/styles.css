@@ -1,0 +1,3 @@
+/* Tailwind scans src/ for class names; @better-onetab/ui adds its own sources. */
+@import "tailwindcss" source("./");
+@import "@better-onetab/ui/theme.css";

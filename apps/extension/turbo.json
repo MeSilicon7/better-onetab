@@ -1,0 +1,21 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "outputs": ["dist/**"]
+    },
+    "package": {
+      "outputs": ["artifacts/**"]
+    },
+    "sign": {
+      "env": ["WEB_EXT_API_KEY", "WEB_EXT_API_SECRET"]
+    },
+    "test:e2e": {
+      "passThroughEnv": ["FIREFOX_BIN"]
+    },
+    "dev": {
+      "passThroughEnv": ["WEB_EXT_FIREFOX", "WEB_EXT_FIREFOX_PROFILE"]
+    }
+  }
+}

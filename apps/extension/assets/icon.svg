@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Source for public/icons/*.png. A folder holding saved tabs. -->
+  <rect width="128" height="128" rx="30" fill="#0866ff"/>
+  <path fill="#ffffff" d="M26 40a8 8 0 0 1 8-8h20.7a8 8 0 0 1 6.2 3l4.6 5.6H94a8 8 0 0 1 8 8V94a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8z"/>
+  <rect x="38" y="60" width="52" height="8" rx="4" fill="#0866ff"/>
+  <rect x="38" y="76" width="34" height="8" rx="4" fill="#0866ff"/>
+</svg>

@@ -1,0 +1,47 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "import", "promise", "react", "jsx-a11y"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "env": {
+    "builtin": true,
+    "browser": true,
+    "es2024": true
+  },
+  "globals": {
+    "browser": "readonly"
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react/react-in-jsx-scope": "off",
+    "import/no-cycle": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/consistent-type-imports": "error",
+    "eslint/no-console": [
+      "warn",
+      {
+        "allow": ["warn", "error", "info"]
+      }
+    ],
+    "import/no-unassigned-import": [
+      "warn",
+      {
+        "allow": ["**/*.css", "@better-onetab/ui/fonts", "@fontsource-variable/**"]
+      }
+    ]
+  },
+  "ignorePatterns": ["**/dist/**", "**/artifacts/**", "**/node_modules/**"],
+  "overrides": [
+    {
+      "files": ["**/e2e/**", "**/scripts/**"],
+      "rules": {
+        "eslint/no-await-in-loop": "off",
+        "eslint/no-console": "off"
+      }
+    }
+  ]
+}
